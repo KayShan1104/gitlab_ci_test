@@ -1,0 +1,13 @@
+include:
+  - project: 'shanke/ci-template'
+    ref: main
+    file: '/lib/full-pipeline.yml'
+
+variables:
+  K8S_SERVICE: "ci-test"
+  HEALTH_CHECK_PATH: "/health"
+  K8S_TEST_NAMESPACE: "ci-test-test"
+  K8S_PROD_NAMESPACE: "ci-test-prod"
+  CONTAINER_PORT: "8000"
+  TEST_COMMAND: "python -m pytest tests/ -v --tb=short"
+  COVERAGE_SOURCE: "app/"
